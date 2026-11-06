@@ -63,9 +63,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/logos/Group-4.svg?v=3", type: "image/svg+xml", sizes: "any" },
-      { url: "/logos/group-9-48.png?v=2", type: "image/png", sizes: "48x48" },
+      { url: "/favicon.ico?v=4", sizes: "any" },
+      { url: "/icons/favicon-32.png?v=4", sizes: "32x32", type: "image/png" },
+      { url: "/icons/favicon-16.png?v=4", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-48.png?v=4", sizes: "48x48", type: "image/png" },
     ],
+    shortcut: "/favicon.ico?v=4",
     apple: [{ url: "/logos/group-9-180.png?v=2", sizes: "180x180", type: "image/png" }],
   },
   ...(googleVerification
