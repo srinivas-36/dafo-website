@@ -8,6 +8,20 @@ import { EarlyAccessModal } from "@/components/site/early-access-modal";
 import { mainNav } from "@/lib/navigation";
 import { cn } from "@/lib/cn";
 
+const webAppUrl =
+  process.env.NEXT_PUBLIC_WEB_APP_URL ?? "https://web.dafotalk.com";
+
+function appInstallUrl(appUrl: string) {
+  try {
+    const url = new URL(appUrl);
+    url.searchParams.set("install", "1");
+    return url.toString();
+  } catch {
+    const joiner = appUrl.includes("?") ? "&" : "?";
+    return `${appUrl}${joiner}install=1`;
+  }
+}
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -71,6 +85,15 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           {/* <EarlyAccessModal label="Join Waitlist" variant="header" />  */}
+          <a
+            href={appInstallUrl(webAppUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center justify-center whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-xl shadow-brand-indigo/25 transition-all hover:-translate-y-0.5 hover:shadow-brand-indigo/40 lg:inline-flex"
+            style={{ background: "var(--gradient-brand)" }}
+          >
+            Install DafoTalk Web
+          </a>
           <button
             type="button"
             className="p-2 -mr-2 text-brand-ink lg:hidden"
@@ -119,11 +142,16 @@ export function Header() {
                 </Link>
               );
             })}
-            {/* <EarlyAccessModal
-              label="Join Waitlist"
-              variant="hero"
-              className="mt-3 sm:hidden"
-            /> */}
+            <a
+              href={appInstallUrl(webAppUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="mt-3 inline-flex w-full items-center justify-center whitespace-nowrap rounded-full px-7 py-4 text-base font-medium text-white shadow-xl shadow-brand-indigo/25 transition-all hover:-translate-y-0.5 hover:shadow-brand-indigo/40 sm:w-auto"
+              style={{ background: "var(--gradient-brand)" }}
+            >
+              Install DafoTalk Web
+            </a>
           </div>
         </div>
       ) : null}

@@ -10,6 +10,20 @@ import {
 } from "@/content/home";
 import { cn } from "@/lib/cn";
 
+const webAppUrl =
+  process.env.NEXT_PUBLIC_WEB_APP_URL ?? "https://web.dafotalk.com";
+
+function appInstallUrl(appUrl: string) {
+  try {
+    const url = new URL(appUrl);
+    url.searchParams.set("install", "1");
+    return url.toString();
+  } catch {
+    const joiner = appUrl.includes("?") ? "&" : "?";
+    return `${appUrl}${joiner}install=1`;
+  }
+}
+
 export function HomepageJourney() {
   const matchCardCount = matchSteps.length + 2;
 
@@ -220,9 +234,17 @@ export function HomepageJourney() {
               you&apos;re looking for <br className="sm:hidden" />
               starts here.
             </h2>
-            {/* <div className="journey-close__action mt-9">
-              <EarlyAccessModal label="Join the Waitlist" variant="hero" />
-            </div> */}
+            <div className="journey-close__action mt-9">
+              <a
+                href={appInstallUrl(webAppUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full px-7 py-4 text-base font-medium text-white shadow-xl shadow-brand-indigo/25 transition-all hover:-translate-y-0.5 hover:shadow-brand-indigo/40 sm:w-auto"
+                style={{ background: "var(--gradient-brand)" }}
+              >
+                Install DafoTalk Web
+              </a>
+            </div>
             <p className="journey-close__kicker mt-7 text-sm uppercase tracking-[0.18em] text-brand-ink/55">
               Where understanding begins.
             </p>

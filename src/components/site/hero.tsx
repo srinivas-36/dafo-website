@@ -1,8 +1,21 @@
 import { Inter } from "next/font/google";
 import { AmbientLight } from "@/components/site/ambient-light";
-import { EarlyAccessModal } from "@/components/site/early-access-modal";
 import { HeroDevice } from "@/components/site/hero-device";
 import { heroTrust } from "@/content/home";
+
+const webAppUrl =
+  process.env.NEXT_PUBLIC_WEB_APP_URL ?? "https://web.dafotalk.com";
+
+function appInstallUrl(appUrl: string) {
+  try {
+    const url = new URL(appUrl);
+    url.searchParams.set("install", "1");
+    return url.toString();
+  } catch {
+    const joiner = appUrl.includes("?") ? "&" : "?";
+    return `${appUrl}${joiner}install=1`;
+  }
+}
 
 const heroLede = Inter({
   subsets: ["latin"],
@@ -32,12 +45,24 @@ export function Hero() {
             coming from — based on who you are, what matters to you, and what
             you want to talk about.
           </p>
-          <div className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:flex-row">
-            {/* <EarlyAccessModal
-              label="Join Early Access"
-              variant="hero"
-              className="w-full sm:w-auto"
-            /> */}
+          <div className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
+            <a
+              href={webAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full px-7 py-4 text-base font-medium text-white shadow-xl shadow-brand-indigo/25 transition-all hover:-translate-y-0.5 hover:shadow-brand-indigo/40 sm:w-auto"
+              style={{ background: "var(--gradient-brand)" }}
+            >
+              Try DafoTalk
+            </a>
+            <a
+              href={appInstallUrl(webAppUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-brand-ink/15 bg-transparent px-7 py-4 text-base font-medium text-brand-ink transition-all hover:-translate-y-0.5 hover:border-brand-indigo/40 sm:w-auto dark:border-white/25 dark:text-white dark:hover:border-white/45"
+            >
+              Install DafoTalk Web
+            </a>
           </div>
           <ul className="mt-6 grid w-max max-w-full grid-cols-[max-content_max-content] gap-x-10 gap-y-2 text-[10px] text-brand-ink/60 sm:mt-8 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2 sm:text-xs lg:grid lg:w-max lg:max-w-full lg:grid-cols-[max-content_max-content] lg:gap-x-4 lg:gap-y-2 lg:text-sm dark:text-white/60">
             {heroTrust.map((item) => (
